@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overprint</title>
+<meta name="claude:search" content="Overprint is a logic puzzle game about printing in layers. The player drags translucent blue, pink and yellow ink plates onto a sheet of paper so the overlaps mix and match a target proof. It has 30 levels and a daily puzzle, on a bright yellow page with a printing press. Similar to tile-placement, polyomino and colour-mixing puzzles.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Overprint</h1>
+  <nav>
+    <button id="daily" type="button">Daily</button>
+    <button id="rack" type="button">All prints</button>
+    <button id="marks" type="button" aria-pressed="false">Ink marks</button>
+    <button id="sound" type="button" aria-pressed="true">Sound</button>
+  </nav>
+</header>
+
+<main>
+  <section id="job" aria-labelledby="name">
+    <div id="proof"><div class="clip"></div><svg id="target" role="img"></svg></div>
+    <div id="about">
+      <h2 id="name"></h2>
+      <p id="note"></p>
+    </div>
+  </section>
+
+  <section id="press" aria-label="Press">
+    <div id="top"><i></i><i></i></div>
+    <div id="bed">
+      <svg id="paper" role="img"></svg>
+      <div id="roller"></div>
+    </div>
+    <div id="foot">
+      <p id="status" role="status"></p>
+      <button id="next" type="button" hidden>Next print</button>
+    </div>
+  </section>
+
+  <section id="side" aria-label="Plates">
+    <div id="tray"></div>
+    <div id="tools">
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="hint" type="button">Hint</button>
+    </div>
+    <figure>
+      <svg id="mixes" viewBox="0 0 150 132" role="img" aria-label="Ink mixes: blue and yellow make green, blue and pink make purple, pink and yellow make orange, all three make black"></svg>
+      <figcaption>Drag a plate to print it, and drag it off the paper to take it back. On a keyboard: choose a plate with Enter, move it with the arrows, then press Enter again.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<dialog id="prints" aria-labelledby="ptitle">
+  <div class="bar"><h2 id="ptitle">All prints</h2><button id="close" type="button">Close</button></div>
+  <div id="list"></div>
+</dialog>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
